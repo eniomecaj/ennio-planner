@@ -11,3 +11,5 @@ drop policy if exists "own docs" on public.planner_docs;
 create policy "own docs" on public.planner_docs
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 alter publication supabase_realtime add table public.planner_docs;
+-- Newer Supabase projects don't expose new tables to the API automatically:
+grant select, insert, update, delete on public.planner_docs to authenticated;

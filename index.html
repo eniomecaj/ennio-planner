@@ -1299,8 +1299,8 @@ function setView(v){
 }
 $$('#tabs button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 function renderAll(){
-  $('#brandName').textContent=(S.name||'My')+"'s Planner";
-  document.title=(S.name||'My')+"'s Planner · 2027";
+  $('#brandName').textContent=PN()+"";
+  document.title=PN()+" · 2027";
   if(S.view==='today')renderToday();else if(S.view==='week')renderWeek();else renderYear();
 }
 
@@ -1861,6 +1861,7 @@ document.addEventListener('keydown',e=>{
 
 
 /* ================= v3: sidebar, sections ================= */
+const PN=()=>S.name&&S.name!=='My'?S.name+"'s Planner":'My Planner';
 const IC={
  today:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
  week:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -1904,7 +1905,7 @@ function badge(v){const t=todayS();
   if(v==='money'){const n=S.money.txns.filter(x=>x.amt<0&&!x.space).length;const a=aquaDue();return n?`<span class="bd w">${n}</span>`:(!a.paid&&a.n<=3?'<span class="bd w">DD</span>':'')}
   if(v==='wish'){const n=S.wish.filter(w=>w.status!=='bought').length;return n?`<span class="bd">${n}</span>`:''}
   return ''}
-function renderSide(){$('#sideName').textContent=(S.name||'My')+"'s Planner";
+function renderSide(){$('#sideName').textContent=PN()+"";
   $('#snav').innerHTML=VIEWS.map(([v,n])=>(VGRP[v]?`<div class="sgrp">${VGRP[v]}</div>`:'')+`<button class="sitem ${S.view===v?'on':''}" data-v="${v}" title="${n}">${svg(v)}<span>${n}</span>${badge(v)}</button>`).join('');
   $$('#snav .sitem').forEach(b=>b.onclick=()=>setView(b.dataset.v));
   $('#ptitle').textContent=['today','week'].includes(S.view)?VNAME[S.view]:'';
@@ -1914,7 +1915,7 @@ $('#sideSet').onclick=()=>$('#btnSettings').click();
 $('#bMore').onclick=()=>{buzz();modal(`<h3>Sections</h3><div class="more">${VIEWS.map(([v,n])=>`<button data-v="${v}" class="${S.view===v?'on':''}">${svg(v)}${n}</button>`).join('')}</div>`,(ov,close)=>$$('[data-v]',ov).forEach(b=>b.onclick=()=>{close();setView(b.dataset.v)}))};
 
 renderAll=function(){ensure();
-  $('#brandName').textContent=(S.name||'My')+"'s Planner";document.title=(S.name||'My')+"'s Planner · 2027";
+  $('#brandName').textContent=PN()+"";document.title=PN()+" · 2027";
   const v=S.view;
   if(v==='today')renderToday();else if(v==='week')renderWeek();else if(v==='wheel')renderYear();else if(v==='goals'){renderYear();renderGoals()}
   else if(v==='projects')renderProjects();else if(v==='learning')renderLearning();else if(v==='trips')renderTrips();else if(v==='wish')renderWish();else if(v==='recipes')renderRecipes();else if(v==='money')renderMoney();
