@@ -721,6 +721,83 @@ main{max-width:none}
 .rbar b{font-family:var(--mono);font-weight:500;width:64px;text-align:right}
 .maptbl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;font-size:13px}
 @media (max-width:760px){.mnav .qa{width:100%}.mnav .qa input{width:100%}.spgrid{grid-template-columns:1fr 1fr}.spc b{font-size:24px}.txr select{max-width:96px}}
+/* ===== v5 ===== */
+.tgrid>[data-k=plan]{--cs:7;--rs:2}.tgrid>[data-k=habits]{--cs:5}.tgrid>[data-k=list]{--cs:5;--rs:1}
+.tgrid.lgrid>[data-k=water]{--cs:3}.tgrid.lgrid>[data-k=sleep]{--cs:3}.tgrid.lgrid>[data-k=move]{--cs:3}.tgrid.lgrid>[data-k=read]{--cs:3}
+.tgrid.lgrid>[data-k=check]{--cs:4}.tgrid.lgrid>[data-k=streak]{--cs:4}.tgrid.lgrid>[data-k=line]{--cs:4}
+@media (max-width:1180px) and (min-width:761px){.tgrid>[data-k=plan]{--cs:6;--rs:1}.tgrid>[data-k=habits],.tgrid>[data-k=list]{--cs:3}.tgrid.lgrid>.card{--cs:3}.tgrid.lgrid>[data-k=line]{--cs:6}}
+.lgdate{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:-4px 0 12px}
+.sh .daynav{display:flex;gap:6px}
+.logmini{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 2px}
+.logmini button{display:flex;align-items:baseline;gap:5px;padding:6px 10px;border-radius:999px;background:#17171b;border:1px solid var(--line);font-size:12px;color:var(--mut);transition:border-color .15s}
+.logmini button:hover{border-color:#3a3a42}.logmini i{font-style:normal;color:var(--acc)}.logmini b{color:var(--txt);font-family:var(--mono);font-size:12px}.logmini small{font-size:10.5px}
+.logmini .go{color:var(--acc);margin-left:auto}
+.sleep .snum{cursor:pointer}.sleep .hint{color:var(--acc)}
+/* calendar header */
+#v-week .wkfoot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 12px}
+#v-week .wkfoot .legend{flex:1 1 320px;padding:0}
+#v-week .wkfoot .legend span.dim{display:none}
+#v-week .wkfoot .card{padding:10px 14px;flex:0 1 auto}
+#v-week .wkfoot .card .lbl{display:none}
+#v-week .win{display:flex;gap:18px;flex-wrap:wrap}
+#v-week .win div b{font-size:20px}
+#v-week .win div small{font-size:8.5px}
+/* special days */
+.sdgrid{margin-bottom:14px}
+.sdc{position:relative;overflow:hidden;border-color:rgba(255,90,120,.22);background:linear-gradient(160deg,rgba(255,80,110,.08),transparent 55%),var(--card)}
+.sdc .sdtop{display:flex;gap:12px;align-items:flex-start}
+.sdc .em{font-size:28px;line-height:1}
+.sdc h3{margin:0 0 6px;font-size:17px;cursor:pointer}
+.sdc .sdn{margin-left:auto;text-align:right;line-height:1}
+.sdc .sdn b{display:block;font-family:var(--disp);font-size:34px;color:#ff7a90;text-shadow:0 0 16px rgba(255,90,120,.4)}
+.sdc .sdn small{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.sdc .sdplan{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:#141418;border:1px dashed #2c2c33;font-size:13px;line-height:1.5;white-space:pre-wrap;cursor:pointer}
+.sdc .sdplan:hover{border-color:#ff7a90}
+.sdc .sdplan .dim{font-style:italic}
+.sdc.flash{animation:sdflash 1.4s ease}
+@keyframes sdflash{0%,60%{box-shadow:0 0 0 2px #ff7a90,0 0 30px rgba(255,90,120,.4)}100%{box-shadow:none}}
+/* finance */
+.fgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.fgrid>.card{grid-column:span var(--cs,6);min-width:0}
+.fhero{--cs:12!important}
+.fhero ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.45}
+.fhero li::marker{color:var(--acc)}
+.fnow{--cs:7!important}.ftg{--cs:5!important}
+.fpay{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;background:#141418}
+.fpay h4{margin:0 0 2px;font-size:14px;display:flex;gap:8px;align-items:baseline}
+.fpay h4 .tag{margin-left:auto}
+.fpay .sub{font-size:12px;color:var(--mut);margin-bottom:8px}
+.fmv{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #1e1e24;font-size:13.5px}
+.fmv:first-of-type{border-top:0}
+.fmv span{flex:1}.fmv b{font-family:var(--mono);font-size:13px}
+.fmv.done span,.fmv.done b{color:var(--dim);text-decoration:line-through}
+.ftbl{width:100%;border-collapse:collapse;font-size:13px}
+.ftbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-align:right;font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ftbl th:first-child,.ftbl td:first-child{text-align:left}
+.ftbl td{padding:7px 8px;border-bottom:1px solid #1c1c21;text-align:right;font-variant-numeric:tabular-nums}
+.ftbl tr:last-child td{border-bottom:0}
+.ftbl .hi{color:var(--txt);background:rgba(255,122,26,.07)}
+.ftbl th.hi{color:var(--acc)}
+.ftbl tr.tot td{font-weight:700;border-top:1px solid var(--line)}
+.ftbl td:not(.hi):not(:first-child){color:var(--mut)}
+.fscroll{overflow-x:auto}
+.ftg .tg{margin-top:12px}
+.ftg .tg .row{display:flex;justify-content:space-between;font-size:13px;gap:8px}
+.ftg .tg .row small{color:var(--mut);font-size:11.5px}
+.fgrid>.frules{grid-column:1/-1}.frules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;background:none;border:0;padding:0;box-shadow:none}
+.frules .card ol{margin:6px 0 0;padding-left:18px;display:grid;gap:6px;font-size:13px;line-height:1.45}
+.fmore{--cs:12!important}
+.fmore details{border-top:1px solid var(--line);padding:10px 0}
+.fmore details:first-of-type{border-top:0}
+.fmore summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px}
+.fmore summary::before{content:'›';color:var(--acc);transition:transform .2s;display:inline-block}
+.fmore details[open] summary::before{transform:rotate(90deg)}
+.fmore details>div{margin-top:10px}
+.fmore .note{font-size:12px;color:var(--mut);margin-top:6px}
+.fempty{text-align:center;padding:40px 20px}.fempty p{max-width:460px;margin:8px auto 16px}
+@media (max-width:1180px){.fnow,.ftg{--cs:12!important}}
+@media (max-width:760px){.fgrid{grid-template-columns:1fr}.fgrid>.card{grid-column:auto}#v-week .win{gap:12px}.sh .daynav{margin-top:8px}}
+
 </style>
 </head>
 <body>
@@ -767,6 +844,7 @@ main{max-width:none}
       <div class="ringwrap"><svg class="ring" viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="50"/><circle class="arc" id="scoreArc" cx="60" cy="60" r="50" pathLength="100"/></svg>
         <div class="ringtxt"><b id="scoreNum">0<sup>%</sup></b><small>daily score</small></div></div>
     </div>
+    <div class="logmini" id="logMini"></div>
     <div class="hero-bot">
       <div class="daynav"><button class="btn sm" id="prevDay">‹</button><button class="btn sm" id="todayBtn">Today</button><button class="btn sm" id="nextDay">›</button><button class="btn sm ghost" id="focusBtn" title="Focus mode (F)">Focus</button><button class="btn sm ghost" id="layBtn" title="Choose and reorder cards">Edit</button></div>
       <div><div class="mmlbl" id="mmLbl"></div><div class="minimonth" id="miniMonth"></div></div>
@@ -791,6 +869,25 @@ main{max-width:none}
     <div class="addrow"><input id="planAdd" placeholder="Slot something in: lab write-up 4pm for 2h" autocomplete="off"><button class="btn acc" id="planAddBtn">Add</button></div>
   </div>
 
+  <div class="card habits" data-k="habits">
+    <div class="lbl"><span class="ic">✓</span>Habits<span class="rt" id="hCount"></span></div>
+    <div id="hList"></div>
+  </div>
+
+  <div class="card list" data-k="list">
+    <div class="lbl"><span class="ic">≡</span>The list<span class="rt" id="lCount"></span></div>
+    <div class="addrow" style="margin:0 0 10px"><input id="listAdd" placeholder="Add a thing with no time on it" autocomplete="off"></div>
+    <div class="lscroll" id="lList"></div>
+  </div>
+
+ </div>
+</section>
+
+<!-- ================= DAILY LOG ================= -->
+<section class="view" id="v-log"><div class="sh"><div><h2>Daily log</h2><p>The quick trackers. Tap a few times a day, they feed your daily score.</p></div>
+  <div class="daynav"><button class="btn sm" id="lgPrev">‹</button><button class="btn sm" id="lgToday">Today</button><button class="btn sm" id="lgNext">›</button></div></div>
+ <div class="lgdate" id="lgDate"></div>
+ <div class="tgrid lgrid" id="lgrid">
   <div class="card metric water" data-k="water">
     <div class="lbl"><span class="ic">≈</span>Water<span class="rt">glasses</span></div>
     <div class="wbody">
@@ -819,23 +916,12 @@ main{max-width:none}
     </div>
   </div>
 
-  <div class="card habits" data-k="habits">
-    <div class="lbl"><span class="ic">✓</span>Habits<span class="rt" id="hCount"></span></div>
-    <div id="hList"></div>
-  </div>
-
   <div class="card reading" data-k="read">
     <div class="lbl"><span class="ic">❡</span>Reading<span class="rt" id="rPage"></span></div>
     <input class="book" id="bookTitle" placeholder="Book title">
     <div class="rnum big" id="rNum">0<span> / 10 pages</span></div>
     <div class="pbar"><i id="rBar"></i></div>
     <div class="ctrls"><button class="rbtn" id="rMinus">−</button><button class="rbtn acc" id="rPlus">+</button><button class="btn sm" id="rPlus5">+5</button><button class="btn sm" id="rPlus10">+10</button></div>
-  </div>
-
-  <div class="card list" data-k="list">
-    <div class="lbl"><span class="ic">≡</span>The list<span class="rt" id="lCount"></span></div>
-    <div class="addrow" style="margin:0 0 10px"><input id="listAdd" placeholder="Add a thing with no time on it" autocomplete="off"></div>
-    <div class="lscroll" id="lList"></div>
   </div>
 
   <div class="card check" data-k="check">
@@ -857,11 +943,6 @@ main{max-width:none}
     <div class="jlist" id="jList"></div>
   </div>
 
-  <div class="card anchor" data-k="anchor">
-    <div class="lbl"><span class="ic">★</span>2027<span class="rt" id="daysLeft"></span></div>
-    <div class="word big" id="wordBig"></div>
-    <div id="anchorList"></div>
-  </div>
  </div>
 </section>
 
@@ -873,7 +954,6 @@ main{max-width:none}
     <span class="sp"></span>
     <div class="qa"><input id="qaWeek" placeholder="New block: deep work thu 9am for 3h" autocomplete="off"></div>
   </div>
-  <div class="wkwrap" id="wkWrap"><div class="wk" id="wk"></div></div>
   <div class="wkfoot">
     <div class="legend" id="legend"></div>
     <div class="card">
@@ -881,6 +961,7 @@ main{max-width:none}
       <div class="win" id="win"></div>
     </div>
   </div>
+  <div class="wkwrap" id="wkWrap"><div class="wk" id="wk"></div></div>
 </section>
 
 <!-- ================= 2027 ================= -->
@@ -914,7 +995,8 @@ main{max-width:none}
   <div class="chips" id="pFilt"></div><div class="cgrid" id="pList"></div></section>
 <section class="view" id="v-learning"><div class="sh"><div><h2>Learning</h2><p>Log each session and note where you stopped, so a deadline never wipes your place.</p></div><button class="btn acc" id="lAdd">+ Topic</button></div>
   <div class="chips" id="lFilt"></div><div class="cgrid" id="lnList"></div></section>
-<section class="view" id="v-trips"><div class="sh"><div><h2>Holidays and dates</h2><p>Trips, birthdays and the days that matter, with what needs sorting for each.</p></div><button class="btn acc" id="tAdd">+ Trip</button></div>
+<section class="view" id="v-trips"><div class="sh"><div><h2>Holidays and dates</h2><p>Your special days get their own card with a plan. Birthdays and the rest sit in Coming up.</p></div><div class="shb"><button class="btn" id="tAdd">+ Trip</button><button class="btn acc" id="sdAdd">+ Special day</button></div></div>
+  <div class="cgrid sdgrid" id="sdList"></div>
   <div class="card"><div class="lbl"><span class="ic">♥</span>Coming up<span class="rt">next 12 months</span></div><div class="occ" id="tOcc"></div></div>
   <div class="cgrid" id="tList" style="margin-top:14px"></div></section>
 <section class="view" id="v-wish"><div class="sh"><div><h2>Wishlist</h2><p>Things you want but haven't bought yet. Park them here instead of forgetting them.</p></div><button class="btn acc" id="wAdd">+ Item</button></div>
@@ -939,12 +1021,15 @@ main{max-width:none}
     <div class="card"><div class="lbl"><span class="ic">◷</span>Month review<span class="rt" id="mRevR"></span></div><div id="mRev"></div></div>
   </div>
 </section>
+<section class="view" id="v-finance"><div class="sh"><div><h2>Finance plan</h2><p>The rules and the routine behind the Money page, so you always know what each pound is for.</p></div>
+  <div class="shb"><button class="btn" id="fImp">Import file</button><button class="btn" id="fEdit">Edit plan</button><input type="file" id="fFile" accept="application/json,.json" hidden></div></div>
+  <div id="fBody"></div></section>
 </main>
 <nav class="bbar" id="bbar">
   <button data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Today</span></button>
   <button data-v="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
   <button class="bplus" id="bAdd" aria-label="Add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-  <button data-v="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projects</span></button>
+  <button data-v="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg><span>Log</span></button>
   <button id="bMore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>More</span></button>
 </nav>
 <div class="cmdk" id="cmdk" hidden><div class="cmdbox"><div class="cmdin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cmdIn" placeholder="Search, jump to a date, or add something" autocomplete="off"><kbd>esc</kbd></div><div class="cmdl" id="cmdL"></div><div class="cmdft"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> run</span><span><kbd>?</kbd> shortcuts</span></div></div></div>
@@ -1723,12 +1808,12 @@ setInterval(()=>{const t=todayS(),nm=nowMin(),d=rd(t);
 
 
 /* ================= v2: layout, now strip, gestures, command bar ================= */
-const CARDS={now:'Now and next',hero:'Date and score',head:'Clear your head',top:'Top 3',plan:"Today's plan",water:'Water',sleep:'Sleep',move:'Move',habits:'Habits',read:'Reading',list:'The list',check:'Check-in',streak:'Streaks',line:'One line a day',anchor:'2027 milestones'};
+const CARDS={now:'Now and next',hero:'Date and score',head:'Clear your head',top:'Top 3',plan:"Today's plan",habits:'Habits',list:'The list'};
 const DEF_ORDER=Object.keys(CARDS);
 const FOCUS_SET=['now','hero','top','plan','habits'];
 const isPhone=()=>matchMedia('(max-width:760px)').matches;
 const buzz=(n=8)=>{try{navigator.vibrate&&isPhone()&&navigator.vibrate(n)}catch(e){}};
-function UI(){if(!S.ui||typeof S.ui!=='object')S.ui={};const u=S.ui;if(!Array.isArray(u.order))u.order=DEF_ORDER.slice();DEF_ORDER.forEach(k=>{if(!u.order.includes(k))u.order.splice(k==='now'?0:u.order.length,0,k)});if(!Array.isArray(u.hidden))u.hidden=[];return u}
+function UI(){if(!S.ui||typeof S.ui!=='object')S.ui={};const u=S.ui;if(!Array.isArray(u.order))u.order=DEF_ORDER.slice();u.order=u.order.filter(k=>CARDS[k]);DEF_ORDER.forEach(k=>{if(!u.order.includes(k))u.order.splice(k==='now'?0:u.order.length,0,k)});if(!Array.isArray(u.hidden))u.hidden=[];return u}
 function applyLayout(){const u=UI();const g=$('#tgrid');g.classList.toggle('focus',!!u.focus);
   u.order.forEach((k,i)=>{const c=$(`#tgrid>[data-k="${k}"]`);if(!c)return;c.style.order=i;c.style.setProperty('--i',i);c.hidden=u.focus?!FOCUS_SET.includes(k):u.hidden.includes(k)});
   $('#focusBtn').classList.toggle('on',!!u.focus);$('#focusBtn').textContent=u.focus?'Show all':'Focus'}
@@ -1874,8 +1959,8 @@ const IC={
  recipes:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-2 2-2 2-4M12 7c0-2 2-2 2-4"/>',
  money:'<rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v5M18 10v5"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
-const VIEWS=[['today','Today'],['week','Calendar'],['projects','Projects'],['learning','Learning'],['goals','Goals 2027'],['wheel','Life wheel'],['trips','Holidays and dates'],['wish','Wishlist'],['recipes','Recipes'],['money','Money']];
-const VGRP={projects:'Build',wheel:'Life'};
+const VIEWS=[['today','Today'],['log','Daily log'],['week','Calendar'],['projects','Projects'],['learning','Learning'],['goals','Goals 2027'],['wheel','Life wheel'],['trips','Holidays and dates'],['wish','Wishlist'],['recipes','Recipes'],['money','Money'],['finance','Finance plan']];
+const VGRP={projects:'Build',wheel:'Life',money:'Money'};
 const VNAME=Object.fromEntries(VIEWS);
 const COLLS=['projects','learn','trips','wish','recipes','money'];
 function ensure(){
@@ -1910,7 +1995,7 @@ function renderSide(){$('#sideName').textContent=PN()+"";
   $$('#snav .sitem').forEach(b=>b.onclick=()=>setView(b.dataset.v));
   $('#ptitle').textContent=['today','week'].includes(S.view)?VNAME[S.view]:'';
   $$('#bbar [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
-  $('#bMore').classList.toggle('on',!['today','week','projects'].includes(S.view))}
+  $('#bMore').classList.toggle('on',!['today','week','log'].includes(S.view))}
 $('#sideSet').onclick=()=>$('#btnSettings').click();
 $('#bMore').onclick=()=>{buzz();modal(`<h3>Sections</h3><div class="more">${VIEWS.map(([v,n])=>`<button data-v="${v}" class="${S.view===v?'on':''}">${svg(v)}${n}</button>`).join('')}</div>`,(ov,close)=>$$('[data-v]',ov).forEach(b=>b.onclick=()=>{close();setView(b.dataset.v)}))};
 
@@ -2237,6 +2322,131 @@ renderPlan=function(){_rp();if(cur>todayS())return;const items=[];
   const h=`<div class="dueblk"><div class="k">Due${cur===todayS()?' today or earlier':''}</div>${items.map(({p,x})=>`<div class="tlrow"><button class="chk" data-dp="${p.id}" data-dx="${x.id}"></button><div class="tt"><b>${esc(x.t)}</b><small>${esc(p.name)}${x.due<cur?' · '+relD(x.due):''}</small></div></div>`).join('')}</div>`;
   $('#timeline').insertAdjacentHTML('afterbegin',h);
   $$('#timeline [data-dx]').forEach(b=>b.onclick=()=>{const p=S.projects.find(z=>z.id===b.dataset.dp)||S.anchors.find(z=>z.id===b.dataset.dp);const arr=p.tasks||p.steps;const x=arr.find(z=>z.id===b.dataset.dx);x.d=true;p.last=todayS();save();renderAll();toast('Done: '+x.t,()=>{x.d=false;save();renderAll()})})};
+
+/* ================= v5: daily log, special days, finance plan ================= */
+COLLS.push('dates','plan');
+parts=function(){const{events,list,days,sleep,view,...rest}=S;const core={};Object.keys(rest).forEach(k=>{if(!COLLS.includes(k))core[k]=rest[k]});
+  const o={core,events:{items:events},list:{items:list}};
+  COLLS.forEach(k=>{if(S[k]!==undefined)o[k]={items:S[k]}});
+  new Set([...Object.keys(days||{}),...Object.keys(sleep||{})]).forEach(d=>{o['d'+d]={day:(days||{})[d]||null,sleep:(sleep||{})[d]??null}});return o};
+IC.log='<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>';
+IC.finance='<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';
+VNAME.log='Daily log';VNAME.finance='Finance plan';
+renderAnchor=function(){};
+
+/* ---- daily log ---- */
+function renderLog(){$('#lgDate').textContent=(cur===todayS()?'Today · ':'')+fmtDate(cur)+' '+cur.slice(0,4);
+  renderWater();renderSleep();renderMove();renderReading();renderCheck();renderStreaks();renderLine()}
+const lgGo=d=>{cur=d;renderAll();const g=$('#lgrid');g.classList.remove('sl-l','sl-r');void g.offsetWidth};
+$('#lgPrev').onclick=()=>lgGo(addD(cur,-1));$('#lgNext').onclick=()=>lgGo(addD(cur,1));$('#lgToday').onclick=()=>lgGo(todayS());
+function renderLogMini(){const d=rd(cur),sl=S.sleep[cur];
+  $('#logMini').innerHTML=[['≈',d.water+'/'+S.targets.water,'water'],['☾',sl!=null?(+(+sl).toFixed(1))+'h':'–','sleep'],['↗',d.move+'m','move'],['❡',(d.pages||0)+'/'+S.targets.pages,'pages']]
+    .map(([i,v,l])=>`<button title="Open the daily log"><i>${i}</i><b>${v}</b><small>${l}</small></button>`).join('')+'<button class="go">Daily log →</button>';
+  $$('#logMini button').forEach(b=>b.onclick=()=>setView('log'))}
+const _rt5=renderToday;renderToday=function(){_rt5();renderLogMini()};
+/* clearer sleep */
+const _rs5=renderSleep;renderSleep=function(){_rs5();const k=sleepSel||cur;const v=S.sleep[k];
+  const when=k===todayS()?'last night':'night before '+fmtDate(k);
+  $('#sWhich').innerHTML=v==null?`<span class="hint">How long did you sleep ${when}? Tap + or the number</span>`:`hours slept ${when} · tap to type`};
+$('#sNum').onclick=()=>{const k=sleepSel||cur;modal(`<h3>Hours slept</h3><div class="dim" style="margin:-6px 0 12px">${k===todayS()?'Last night':'Night before '+fmtDate(k)}. Decimals are fine, 7.5 = 7h 30m.</div><div class="fld"><input id="slIn" type="number" step="0.25" min="0" max="16" value="${S.sleep[k]??''}" placeholder="7.5"></div><div class="mact">${S.sleep[k]!=null?'<button class="btn danger l" id="slDel">Clear</button>':''}<button class="btn acc" id="slOk">Save</button></div>`,(ov,close)=>{
+  const i=$('#slIn',ov);setTimeout(()=>i.focus(),30);const ok=()=>{const v=parseFloat(i.value);if(!isNaN(v)){S.sleep[k]=clamp(v,0,16);save()}close();renderAll()};
+  $('#slOk',ov).onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok()};const d=$('#slDel',ov);if(d)d.onclick=()=>{delete S.sleep[k];save();close();renderAll()}})};
+
+/* ---- special days ---- */
+const occNext=(o,t)=>{if(!o.date)return null;if(o.yearly){const y=+t.slice(0,4);let d=`${y}-${o.date.slice(5)}`;if(d<t)d=`${y+1}-${o.date.slice(5)}`;return d}return o.date};
+const SD_CHECK={ann:['Plan the day','Book where you stay','Dinner reservation','Gift'],bday:['Gift idea','Book something','Card']};
+function datesEnsure(){if(Array.isArray(S.dates))return;const y=todayS().slice(0,4);const out=[];
+  S.events.forEach(e=>{if(e.cat!=='love'||!e.yearly||/🎂/.test(e.title))return;if(!/anniversar|her birthday|♥/i.test(e.title))return;
+    const ann=/anniversar/i.test(e.title);out.push({id:uid(),name:e.title.replace(/\s*♥\s*/g,' ').trim(),em:ann?'💍':'🎁',date:`${y}-${e.yearly}`,yearly:true,ev:e.id,plan:'',budget:0,check:(ann?SD_CHECK.ann:SD_CHECK.bday).map(t=>({id:uid(),t,d:false})),notes:''})});
+  if(out.length)S.dates=out}
+function dateEvent(o){let e=S.events.find(x=>x.id===o.ev)||S.events.find(x=>x.sd===o.id);
+  if(!e&&o.yearly)e=S.events.find(x=>x.cat==='love'&&x.yearly===o.date.slice(5)&&!/🎂/.test(x.title));
+  if(!o.date){if(e&&e.sd===o.id)S.events=S.events.filter(x=>x!==e);return}
+  if(!e){e=mkEv({cat:'love',allDay:true,sd:o.id});S.events.push(e)}
+  o.ev=e.id;e.title=(o.em?o.em+' ':'')+o.name;if(o.yearly){e.yearly=o.date.slice(5);e.date=null}else{e.yearly=null;e.date=o.date}}
+const _en5=ensure;ensure=function(){_en5();datesEnsure();if(Array.isArray(S.dates))S.dates.forEach(o=>{if(!Array.isArray(o.check))o.check=[];o.check.forEach(x=>{if(!x.id)x.id=uid()})})};
+function renderDates(){const t=todayS();const L=(S.dates||[]).map(o=>({o,d:occNext(o,t)})).sort((a,b)=>(a.d||'9')<(b.d||'9')?-1:1);
+  $('#sdList').innerHTML=L.map(({o,d})=>{const n=d?diffD(t,d):null,ck=o.check||[],dn=ck.filter(x=>x.d).length;
+    return `<div class="card sdc" data-sd="${o.id}"><div class="sdtop"><span class="em">${esc(o.em||'♥')}</span><div style="min-width:0"><h3 data-sde="${o.id}">${esc(o.name)}</h3><div class="meta">${d?`<span class="tag p">${fmtDate(d)}</span>`:'<span class="tag">no date</span>'}${o.yearly?'<span class="tag">every year</span>':''}${o.budget?`<span class="tag">£${o.budget}</span>`:''}</div></div>${n!=null?`<div class="sdn"><b>${n===0?'Today':n}</b><small>${n===0?'':n===1?'day to go':'days to go'}</small></div>`:''}</div>
+      <div class="sdplan" data-sdp="${o.id}">${o.plan?esc(o.plan):'<span class="dim">No plan yet. Tap to write the plan.</span>'}</div>
+      ${ck.length?`<div class="prog"><i style="width:${Math.round(dn/ck.length*100)}%"></i></div><div class="progl"><span>${dn}/${ck.length} sorted</span></div>`:''}
+      <div class="tasks">${ck.map(x=>`<div class="trow"><button class="chk ${x.d?'on':''}" data-tk="${x.id}"></button><span class="${x.d?'done-t':''}">${esc(x.t)}</span>${x.due?`<small>${relD(x.due)}</small>`:''}<button class="x" data-tx="${x.id}">×</button></div>`).join('')}</div>
+      <input class="tadd" placeholder="Add something to sort, e.g. book table fri"></div>`}).join('')||'<div class="card empty" style="grid-column:1/-1">Add your anniversary, her birthday or any day that needs a plan.</div>';
+  $$('#sdList [data-sd]').forEach(c=>{const o=S.dates.find(x=>x.id===c.dataset.sd);bindTasks(c,o,'check',()=>renderTrips())});
+  $$('#sdList [data-sde]').forEach(b=>b.onclick=()=>editDate(S.dates.find(x=>x.id===b.dataset.sde)));
+  $$('#sdList [data-sdp]').forEach(b=>b.onclick=()=>editPlan(S.dates.find(x=>x.id===b.dataset.sdp)))}
+function editPlan(o){modal(`<h3>${esc((o.em||'')+' '+o.name)}: the plan</h3><div class="fld"><textarea id="sdP" rows="10" placeholder="Times, places, bookings, gift ideas. One line each.">${esc(o.plan||'')}</textarea></div><div class="mact"><button class="btn acc" id="sdOk">Save</button></div>`,(ov,close)=>{
+  const ta=$('#sdP',ov);setTimeout(()=>ta.focus(),30);$('#sdOk',ov).onclick=()=>{o.plan=ta.value.trim();save();close();renderTrips()}})}
+function editDate(o){const isNew=!o;o=o||{id:uid(),name:'',em:'♥',date:'',yearly:true,plan:'',budget:0,check:[],notes:''};
+  const f={...o,yr:o.yearly?'1':'0'};
+  formModal(isNew?'New special day':'Edit special day',[{type:'row',items:[{k:'name',label:'Name',ph:'e.g. 6 months'},{k:'em',label:'Emoji'}]},{type:'row',items:[{k:'date',label:'Date',type:'date'},{k:'yr',label:'Repeats',type:'select',opts:[['1','Every year'],['0','Just once']]}]},{k:'budget',label:'Budget (£)',type:'number'},{k:'plan',label:'The plan',type:'textarea',rows:5}],
+    f,r=>{Object.assign(o,{name:r.name||'Special day',em:r.em,date:r.date,yearly:r.yr==='1',budget:r.budget,plan:r.plan});if(isNew){if(!Array.isArray(S.dates))S.dates=[];S.dates.push(o)}dateEvent(o)},
+    isNew?null:()=>{S.dates=S.dates.filter(x=>x.id!==o.id);S.events=S.events.filter(x=>x.sd!==o.id)})}
+$('#sdAdd').onclick=()=>editDate();
+const _rtr5=renderTrips;renderTrips=function(){_rtr5();renderDates();const ids=new Set((S.dates||[]).map(o=>o.ev));
+  $$('#tOcc .oc').forEach(c=>{if(ids.has(c.dataset.o))c.remove()});if(!$('#tOcc .oc'))$('#tOcc').innerHTML='<div class="empty">Nothing else coming up.</div>'};
+function flashSd(id){const c=id&&$(`#sdList [data-sd="${id}"]`);if(!c)return;c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}
+const _rn5=renderNow;renderNow=function(){_rn5();const t=todayS();
+  $$('#nowCds .cd').forEach(c=>{const d=c.dataset.d,ti=(c.title||'').split(' · ')[0];
+    if(/Aqua/.test(ti)){c.onclick=()=>setView('money');return}
+    const sd=(S.dates||[]).find(o=>occNext(o,t)===d&&ti.includes(o.name));const tr=S.trips.find(x=>x.start===d);
+    if(sd||tr||c.classList.contains('love'))c.onclick=()=>{buzz();setView('trips');if(sd)setTimeout(()=>flashSd(sd.id),380)}})};
+
+/* ---- finance plan ---- */
+const money=v=>{const n=+v;if(isNaN(n))return esc(v);return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
+const ymOf=d=>d.slice(0,7);
+function ftbl(cols,rows,hi){return `<div class="fscroll"><table class="ftbl"><tr>${cols.map((c,i)=>`<th class="${i===hi?'hi':''}">${esc(c)}</th>`).join('')}</tr>${rows.map(r=>{const tot=/^total/i.test(String(r[0]));return `<tr class="${tot?'tot':''}">${r.map((c,i)=>`<td class="${i===hi?'hi':''}">${typeof c==='number'?money(c):esc(c)}</td>`).join('')}</tr>`}).join('')}</table></div>`}
+function planBlock(P,src,ym){return (P.moves||[]).find(m=>m.src===src&&(!m.from||m.from<=ym)&&(!m.to||ym<=m.to))}
+function payCard(P,src,key,title,sub,ym){const m=planBlock(P,src,ym);if(!m)return '';const done=(P.done||{})[key]||{};const all=m.items.length&&m.items.every((x,i)=>done[i]);
+  return `<div class="fpay"><h4>${esc(title)}<span class="tag ${all?'g':'a'}">${all?'all moved':m.items.filter((x,i)=>done[i]).length+'/'+m.items.length+' moved'}</span></h4><div class="sub">${esc(sub)}${m.amt?' · '+money(m.amt):''}</div>
+    ${m.items.map(([to,amt],i)=>`<div class="fmv ${done[i]?'done':''}"><button class="chk ${done[i]?'on':''}" data-pk="${esc(key)}" data-pi="${i}"></button><span>${esc(to)}</span><b>${money(amt)}</b></div>`).join('')}</div>`}
+function renderFinance(){const P=S.plan,el=$('#fBody');
+  if(!P||typeof P!=='object'||!Object.keys(P).length){el.innerHTML=`<div class="card fempty"><h3>No plan loaded yet</h3><p class="dim">Import your plan file and this page turns it into your budget, payday steps, targets and rules. You can also write one from scratch with Edit plan.</p><button class="btn acc" id="fImp2">Import plan file</button></div>`;$('#fImp2').onclick=()=>$('#fFile').click();return}
+  const t=todayS(),ym=ymOf(t);let h='<div class="fgrid">';
+  if(P.summary&&P.summary.length)h+=`<div class="card fhero"><div class="lbl"><span class="ic">✦</span>${esc(P.title||'The plan')}<span class="rt">${P.updated?'updated '+esc(P.updated):''}</span></div><ul>${P.summary.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  /* what to do now */
+  let now='';const nextPay=(P.paydays||[]).map(p=>({p,d:(p.dates||[]).find(d=>d>=addD(t,-3))})).filter(x=>x.d).sort((a,b)=>a.d<b.d?-1:1);
+  nextPay.forEach(({p,d})=>{const n=diffD(t,d);now+=payCard(P,p.src,p.src+d,`${p.src} day · ${n===0?'today':n>0?'in '+n+' days':Math.abs(n)+' days ago'}`,fmtDate(d)+(p.note?' · '+p.note:''),ymOf(d))});
+  (P.monthly||[]).forEach(src=>{now+=payCard(P,src,src+ym,`${src} this month`,MON[+ym.slice(5)-1]+' '+ym.slice(0,4),ym)});
+  if(P.checklist&&P.checklist.length)now+=`<div class="fpay"><h4>Every payday</h4><ol style="margin:4px 0 0;padding-left:18px;font-size:13px;display:grid;gap:5px">${P.checklist.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;
+  if(now)h+=`<div class="card fnow"><div class="lbl"><span class="ic">→</span>What to move next<span class="rt">tick as you go</span></div>${now}</div>`;
+  /* targets */
+  if(P.targets&&P.targets.length){h+=`<div class="card ftg"><div class="lbl"><span class="ic">◎</span>Targets</div>${P.targets.map(g=>{const pot=g.pot&&S.money&&S.money.pots.find(p=>new RegExp(g.pot,'i').test(p.name));const have=pot?+pot.amt||0:null;const pct=have!=null&&g.target?Math.min(100,Math.round(have/g.target*100)):null;
+    return `<div class="tg"><div class="row"><b>${esc(g.name)}</b><span>${money(g.target)}</span></div><div class="row"><small>${esc(g.note||'')}${g.by?(g.note?' · ':'')+'by '+esc(g.by):''}</small>${have!=null?`<small>${money(have)} now</small>`:''}</div>${pct!=null?`<div class="prog"><i style="width:${pct}%"></i></div>`:''}</div>`}).join('')}<div class="dim" style="font-size:11.5px;margin-top:12px">Balances come from the savings pots on the Money page.</div></div>`}
+  /* budget */
+  if(P.budget&&P.budget.rows){const B=P.budget;let hi=1;(B.from||[]).forEach((f,i)=>{if(f<=ym)hi=i+1});
+    h+=`<div class="card" style="--cs:${P.split?7:12}"><div class="lbl"><span class="ic">£</span>${esc(B.title||'Monthly budget')}<span class="rt">highlighted = now</span></div>${ftbl([''].concat(B.cols),B.rows,hi)}${B.note?`<div class="dim" style="font-size:12px;margin-top:8px">${esc(B.note)}</div>`:''}</div>`}
+  if(P.split)h+=`<div class="card" style="--cs:5"><div class="lbl"><span class="ic">%</span>${esc(P.split.title)}</div><div style="font-size:13px;line-height:1.5">${esc(P.split.text)}</div></div>`;
+  /* rules */
+  if(P.rules&&P.rules.length)h+=`<div class="frules">${P.rules.map(r=>`<div class="card"><div class="lbl"><span class="ic">!</span>${esc(r.title)}</div><ol>${r.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div>`;
+  /* risks + more */
+  let more='';if(P.risks&&P.risks.length)more+=`<details><summary>Risks and what to do</summary><div>${ftbl(['Risk','What changes','What to do'],P.risks,-1)}</div></details>`;
+  (P.tables||[]).forEach(T=>{more+=`<details><summary>${esc(T.title)}</summary><div>${ftbl(T.cols,T.rows,-1)}${T.note?`<div class="note">${esc(T.note)}</div>`:''}</div></details>`});
+  if(P.notes)more+=`<details><summary>Assumptions</summary><div class="note" style="white-space:pre-wrap">${esc(P.notes)}</div></details>`;
+  if(more)h+=`<div class="card fmore"><div class="lbl"><span class="ic">≡</span>The detail<span class="rt">tap to open</span></div>${more}</div>`;
+  el.innerHTML=h+'</div>';
+  $$('#fBody [data-pk]').forEach(b=>b.onclick=()=>{const k=b.dataset.pk,i=b.dataset.pi;P.done=P.done||{};P.done[k]=P.done[k]||{};P.done[k][i]=!P.done[k][i];buzz();save();renderFinance()})}
+$('#fImp').onclick=()=>$('#fFile').click();
+$('#fFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());mergeImport(o.planner_import?o:{plan:o})}catch(_){toast("Couldn't read that file")}e.target.value=''};
+$('#fEdit').onclick=()=>modal(`<h3>Edit plan</h3><div class="dim" style="font-size:12.5px;margin:-6px 0 10px">The plan is stored as JSON: summary, paydays, moves, budget, targets, rules, risks, tables. Edit carefully.</div><div class="fld"><textarea id="fJ" rows="18" style="font-family:var(--mono);font-size:11.5px">${esc(JSON.stringify(S.plan||{title:'My money plan',summary:[],rules:[{title:'Rules',items:[]}]},null,2))}</textarea></div><div class="mact"><button class="btn acc" id="fJOk">Save</button></div>`,(ov,close)=>{
+  $('#fJOk',ov).onclick=()=>{try{const v=JSON.parse($('#fJ',ov).value);const prev=S.plan;S.plan=v;save();close();renderAll();toast('Plan saved',()=>{S.plan=prev;save();renderAll()})}catch(err){toast('That JSON has an error: '+err.message)}}});
+
+/* ---- merge import (plan, projects, learning, special days) ---- */
+function mergeImport(o){const prev=JSON.stringify(S);const added=[];
+  if(o.plan){S.plan=o.plan;added.push('finance plan')}
+  [['projects','projects'],['learn','learning topics'],['dates','special days']].forEach(([k,lab])=>{if(!Array.isArray(o[k]))return;if(!Array.isArray(S[k]))S[k]=[];let n=0;
+    o[k].forEach(x=>{const ex=S[k].find(y=>(y.name||'').toLowerCase()===(x.name||'').toLowerCase());
+      if(ex){if(k==='dates'){if(x.check&&x.check.length){const def=[...SD_CHECK.ann,...SD_CHECK.bday];ex.check=ex.check.filter(z=>z.d||!def.includes(z.t))}if(x.plan&&!ex.plan)ex.plan=x.plan;if(x.budget&&!ex.budget)ex.budget=x.budget;(x.check||[]).forEach(c=>{if(!ex.check.some(z=>z.t.toLowerCase()===c.t.toLowerCase()))ex.check.push({id:uid(),t:c.t,d:!!c.d,due:c.due})});n++}return}
+      const it=JSON.parse(JSON.stringify(x));it.id=uid();['tasks','check','parts'].forEach(a=>{if(Array.isArray(it[a]))it[a].forEach(z=>z.id=uid())});
+      if(k==='projects'){it.tasks=it.tasks||[];it.last=todayS()}if(k==='learn'){it.log=it.log||{};it.parts=it.parts||[]}if(k==='dates')it.check=it.check||[];
+      S[k].push(it);if(k==='dates')dateEvent(it);n++});if(n)added.push(n+' '+lab)});
+  save();renderAll();toast(added.length?'Added '+added.join(', '):'Nothing new in that file',added.length?()=>{S=JSON.parse(prev);save();renderAll()}:null)}
+const _fi5=$('#fileIn').onchange;$('#fileIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const o=JSON.parse(await f.text());if(o&&o.planner_import){mergeImport(o);e.target.value='';return}}catch(_){}return _fi5(e)};
+
+/* ---- wire new views ---- */
+const _ra5=renderAll;renderAll=function(){const v=S.view;if(v==='log'||v==='finance'){ensure();$('#brandName').textContent=PN();document.title=PN()+' · 2027';v==='log'?renderLog():renderFinance();renderSide();return}_ra5()};
+ensure();
 
 /* ---------- boot ---------- */
 setInterval(()=>{if(S.view==='today'&&cur===todayS())renderPlan();if(S.view==='week')renderWeek()},60000);
