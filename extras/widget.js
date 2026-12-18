@@ -28,7 +28,7 @@ async function token() {
 
 async function load() {
   const tk = await token(), today = ymd(new Date());
-  const r = new Request(`${SB_URL}/rest/v1/planner_docs?select=id,j&id=in.(core,events,d${today})`);
+  const r = new Request(`${SB_URL}/rest/v1/planner_docs?select=id,j&id=in.(core,events,dates,d${today})`);
   r.headers = { apikey: SB_KEY, Authorization: `Bearer ${tk.access_token}` };
   const rows = await r.loadJSON(); const doc = {};
   (rows || []).forEach(x => { try { doc[x.id] = JSON.parse(x.j); } catch (e) {} });
@@ -40,14 +40,19 @@ async function load() {
     if (e.endDate) return today >= e.date && today <= e.endDate;
     return e.date === today;
   }).sort((a, b) => (a.allDay ? -1 : 0) - (b.allDay ? -1 : 0) || (a.start || 0) - (b.start || 0));
-  return { core, occ, day };
+  let next = null;
+  ((doc.dates || {}).items || []).forEach(o => { if (!o.date) return; let d = o.date;
+    if (o.yearly) { const y = +today.slice(0, 4); d = `${y}-${o.date.slice(5)}`; if (d < today) d = `${y + 1}-${o.date.slice(5)}`; }
+    if (d < today) return; const n = Math.round((new Date(d + "T12:00") - new Date(today + "T12:00")) / 864e5);
+    if (!next || n < next.n) next = { n, name: (o.em ? o.em + " " : "") + o.name }; });
+  return { core, occ, day, next };
 }
 
 function build(data, err) {
   const w = new ListWidget(); w.backgroundColor = BG; w.url = APP_URL; w.setPadding(14, 14, 14, 14);
   const fam = config.widgetFamily || "medium";
   if (err) { const t = w.addText(err); t.textColor = MUT; t.font = Font.systemFont(12); return w; }
-  const { core, occ, day } = data, now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
+  const { core, occ, day, next } = data, now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
   const head = w.addStack(); head.centerAlignContent();
   const d = head.addText(now.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).toUpperCase());
   d.font = Font.boldSystemFont(13); d.textColor = ORANGE; head.addSpacer();
@@ -71,6 +76,13 @@ function build(data, err) {
     if (nxt) { const t = w.addText("Top 3 · " + nxt.t); t.font = Font.systemFont(12); t.textColor = MUT; t.lineLimit = 1; }
   }
   w.addSpacer();
+  if (fam !== "small") {
+    const foot = w.addStack(); foot.centerAlignContent();
+    const wt = core.targets && core.targets.water || 8;
+    const a = foot.addText(`≈ ${day.water || 0}/${wt}  ↗ ${day.move || 0}m`); a.font = Font.mediumMonospacedSystemFont(11); a.textColor = MUT;
+    foot.addSpacer();
+    if (next) { const b = foot.addText(`${next.n === 0 ? "Today" : next.n + "d"} · ${next.name}`); b.font = Font.semiboldSystemFont(11); b.textColor = new Color("#ff7a90"); b.lineLimit = 1; }
+  }
   w.refreshAfterDate = new Date(Date.now() + 15 * 60 * 1000);
   return w;
 }
